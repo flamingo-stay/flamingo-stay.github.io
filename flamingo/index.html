@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>HOTEL Flamingo – Guest registration</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", sans-serif; background: #f5f4ef; color: #1f1e1b; font-size: 15px; line-height: 1.6; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 16px; }
+  .card { background: #fff; border: 1px solid #e3e1d9; border-radius: 16px; padding: 18px 16px; margin-bottom: 14px; }
+  h1 { font-size: 19px; font-weight: 600; margin: 0; }
+  .sub { color: #6b6a64; font-size: 13px; margin: 2px 0 12px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .langs { display: flex; gap: 4px; }
+  .langs button { border: 1px solid transparent; background: none; padding: 3px 8px; border-radius: 8px; font-size: 12px; color: #6b6a64; cursor: pointer; }
+  .langs button.on { background: #e6f1fb; color: #0c447c; border-color: #b5d4f4; }
+  label { display: block; font-size: 13px; color: #55544e; margin: 12px 0 4px; }
+  label .req { color: #a32d2d; }
+  input, select { width: 100%; height: 42px; border: 1px solid #cfccc2; border-radius: 10px; padding: 0 12px; font-size: 16px; background: #fff; color: inherit; font-family: inherit; }
+  input.bad, select.bad { border-color: #e24b4a; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .err { color: #a32d2d; font-size: 13px; margin: 4px 0 0; }
+  .note { color: #6b6a64; font-size: 12px; margin: 4px 0 0; }
+  .btn { width: 100%; height: 46px; border: none; border-radius: 12px; background: #1f1e1b; color: #fff; font-size: 16px; font-weight: 600; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  .btn:disabled { opacity: .5; }
+  .btn.ghost { background: none; color: #1f1e1b; border: 1px solid #cfccc2; font-weight: 500; }
+  .link { display: flex; gap: 8px; margin-top: 6px; }
+  .link input { font-size: 13px; height: 38px; }
+  .link button { flex: none; border: 1px solid #cfccc2; background: #fff; border-radius: 10px; padding: 0 12px; font-size: 13px; cursor: pointer; }
+  .bar { height: 8px; background: #ebe9e1; border-radius: 4px; margin: 6px 0 14px; overflow: hidden; }
+  .bar > div { height: 8px; background: #3b6d11; }
+  .slot { display: flex; justify-content: space-between; align-items: center; border: 1px solid #e3e1d9; border-radius: 12px; padding: 12px; margin-bottom: 8px; cursor: pointer; background: #fff; width: 100%; text-align: left; font-family: inherit; font-size: 15px; color: inherit; }
+  .slot.empty { border-style: dashed; border-color: #b4b2a9; }
+  .slot b { font-weight: 600; }
+  .slot .st { font-size: 12px; }
+  .ok { color: #3b6d11; } .wait { color: #854f0b; }
+  .act { color: #185fa5; font-size: 14px; }
+  .tag { font-size: 11px; background: #e6f1fb; color: #0c447c; padding: 2px 6px; border-radius: 6px; margin-left: 6px; font-weight: 400; }
+  .drop { border: 1.5px dashed #b4b2a9; border-radius: 12px; padding: 16px; text-align: center; color: #55544e; cursor: pointer; display: block; margin: 0; }
+  .drop input { display: none; }
+  .drops { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .drops .drop { padding: 14px 8px; font-size: 14px; }
+  .thumbs { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .th { position: relative; width: 104px; height: 78px; }
+  .th img { width: 104px; height: 78px; object-fit: cover; border-radius: 8px; border: 1px solid #e3e1d9; display: block; }
+  .th button { position: absolute; top: -7px; right: -7px; width: 24px; height: 24px; border-radius: 50%; border: none; background: #1f1e1b; color: #fff; font-size: 14px; line-height: 24px; padding: 0; cursor: pointer; }
+  .fixed { height: 42px; border: 1px solid #e3e1d9; border-radius: 10px; padding: 0 12px; display: flex; align-items: center; background: #f5f4ef; font-size: 16px; }
+  .has { background: #eaf3de; color: #27500a; border-radius: 10px; padding: 8px 10px; font-size: 13px; margin-top: 8px; }
+  .pins { display: flex; gap: 10px; justify-content: center; margin: 14px 0 4px; }
+  .pins input { width: 52px; height: 56px; text-align: center; font-size: 24px; padding: 0; }
+  .toast { background: #eaf3de; color: #27500a; border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-bottom: 14px; }
+  .closed { background: #faeeda; color: #633806; border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-bottom: 14px; }
+  .back { background: none; border: none; color: #185fa5; font-size: 14px; padding: 0; margin-bottom: 8px; cursor: pointer; font-family: inherit; }
+  .center { text-align: center; }
+  .spin { color: #6b6a64; text-align: center; padding: 40px 0; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="spin">…</div></div>
+<script>
+// 入力内容の送り先（Googleのプログラム）。画面はGitHub Pagesに置き、データだけをここに送る
+const API_URL = 'https://script.google.com/macros/s/AKfycbz1-yoku1Dqn88ioVuS1U0OL8paumg26yUdEmN0T_L9-L_fI2XhOnnvAxui5Jqv9rW3/exec';
+const BOOT = (function () {
+  const q = new URLSearchParams(location.search);
+  const r = q.get('r') || '', g = q.get('g') || '';
+  return {
+    url: location.origin + location.pathname,
+    r: /^[A-Za-z0-9_-]{16,64}$/.test(r) ? r : '',
+    g: /^[0-9a-f]{16}$/.test(g) ? g : '',
+    today: new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10),
+    maxDate: '',
+    facilities: [
+      { id: '1', name: 'HOTEL Flamingo 1', area: 'Sumida-ku' },
+      { id: '2', name: 'HOTEL Flamingo 2', area: 'Sumida-ku' },
+      { id: '3', name: 'HOTEL Flamingo 3', area: 'Toshima-ku' },
+    ],
+  };
+})();
+
+const T = {
+  en: {
+    title: 'Guest registration', step1: 'Step 1 of 2 · Your stay', step2: 'Step 2 of 2 · Guest details',
+    intro: 'Japanese law requires every guest to be registered with a copy of their passport. Each member of your group can fill in their own details.',
+    facility: 'Room', ci: 'Check-in date', co: 'Check-out date', guests: 'Number of guests', rep: 'Representative name (as in passport)',
+    next: 'Next', req: 'Required',
+    e_required: 'Please fill in this field.', e_past: 'Past dates can\'t be selected.', e_far: 'Dates more than 1 year ahead can\'t be selected.',
+    e_order: 'Check-out must be after check-in.', e_date: 'Enter a valid date.',
+    share: 'Share this link with your travel group', copy: 'Copy', copied: 'Copied',
+    progress: '{a} of {b} completed', until: 'You can edit until {d}', closedMsg: 'Editing for this stay is closed.',
+    guest: 'Guest {n}', repTag: 'Representative', done: 'Details and passport done', notyet: 'Not filled in yet',
+    fill: 'Fill in', edit: 'Edit', back: '← Back',
+    pinTitle: 'Enter the 4-digit PIN set for this guest', pinNew: 'Set a 4-digit PIN', pinNewNote: 'You\'ll need it to edit these details later. Don\'t share it.',
+    e_pin_format: 'Enter 4 digits.', e_pin_wrong: 'Wrong PIN. Try again.', e_pin_locked: 'Too many tries. Try again in an hour, or contact the host.',
+    open: 'Open', name: 'Full name (as in passport)', nationality: 'Nationality', birth: 'Date of birth', choose: 'Select', email: 'Email address', address: 'Home address', phone: 'Phone number',
+    prev: 'Previous place of stay', nextDest: 'Next destination',
+    passport: 'Passport photo (photo page)', passportNote: 'Residents of Japan may upload an ID card instead. Up to 3 photos.',
+    ageIs: 'Age: {n}', choosePhoto: 'Choose from library', idPhoto: 'ID photo', docJP: 'Upload photos of your driver\'s license or My Number card (front and back, up to 2).', docPass: 'Upload 1 photo of your passport (the page with your photo).', e_photo_id: 'Add a photo of your ID.', selected: '{n} photo(s) selected', uploaded: 'Passport uploaded ({n})', replace: 'For privacy, the photo isn\'t shown. Choose a new one to replace it.',
+    e_photo: 'Add a passport photo.', e_email: 'Enter a valid email address.', e_birth: 'Enter a valid date of birth.', e_choose: 'Please select one.',
+    save: 'Save', saving: 'Saving…', saved: 'Saved. Thank you!',
+    e_notfound: 'This link isn\'t valid. Please check the link from your host.', e_closed: 'Editing for this stay is closed.', e_server: 'Something went wrong. Please try again.',
+    e_guests: 'Choose the number of guests.', e_facility: 'Choose your room.',
+  },
+  zh: {
+    title: '住宿登记', step1: '第1步/共2步 · 住宿信息', step2: '第2步/共2步 · 住客信息',
+    intro: '根据日本法律，所有住客都需要登记并提供护照复印件。同行的每位成员都可以填写自己的信息。',
+    facility: '房间', ci: '入住日期', co: '退房日期', guests: '住客人数', rep: '代表人姓名（与护照一致）',
+    next: '下一步', req: '必填',
+    e_required: '请填写此项。', e_past: '不能选择过去的日期。', e_far: '不能选择一年以后的日期。',
+    e_order: '退房日期必须晚于入住日期。', e_date: '请输入有效日期。',
+    share: '请把此链接分享给同行成员', copy: '复制', copied: '已复制',
+    progress: '已完成 {a}/{b} 人', until: '可修改至 {d}', closedMsg: '本次住宿的登记已截止修改。',
+    guest: '住客 {n}', repTag: '代表人', done: '信息和护照已提交', notyet: '尚未填写',
+    fill: '填写', edit: '修改', back: '← 返回',
+    pinTitle: '请输入该住客设置的4位PIN码', pinNew: '设置4位PIN码', pinNewNote: '以后修改信息时需要使用。请勿告诉他人。',
+    e_pin_format: '请输入4位数字。', e_pin_wrong: 'PIN码错误，请重试。', e_pin_locked: '尝试次数过多。请一小时后再试，或联系房东。',
+    open: '打开', name: '姓名（与护照一致）', nationality: '国籍', birth: '出生日期', choose: '请选择', email: '电子邮箱', address: '现住址', phone: '电话号码',
+    prev: '上一个住宿地', nextDest: '下一个目的地',
+    passport: '护照照片（照片页）', passportNote: '日本居民可上传身份证件。最多3张。',
+    ageIs: '年龄：{n}岁', choosePhoto: '从相册选择', idPhoto: '身份证件照片', docJP: '请上传驾驶证或个人编号卡（My Number卡）的照片（正反面，最多2张）。', docPass: '请上传1张护照照片（有照片的一页）。', e_photo_id: '请上传身份证件照片。', selected: '已选择 {n} 张', uploaded: '护照已上传（{n}张）', replace: '为保护隐私，照片不会显示。如需更换请重新选择。',
+    e_photo: '请上传护照照片。', e_email: '请输入有效的电子邮箱。', e_birth: '请输入正确的出生日期。', e_choose: '请选择。',
+    save: '保存', saving: '保存中…', saved: '已保存，谢谢！',
+    e_notfound: '链接无效。请确认房东发送的链接。', e_closed: '本次住宿的登记已截止修改。', e_server: '出现错误，请重试。',
+    e_guests: '请选择住客人数。', e_facility: '请选择房间。',
+  },
+  ko: {
+    title: '숙박자 등록', step1: '1/2단계 · 숙박 정보', step2: '2/2단계 · 숙박자 정보',
+    intro: '일본 법률에 따라 모든 숙박자의 등록과 여권 사본 제출이 필요합니다. 일행 각자가 자신의 정보를 입력할 수 있습니다.',
+    facility: '객실', ci: '체크인 날짜', co: '체크아웃 날짜', guests: '숙박 인원', rep: '대표자 이름 (여권과 동일)',
+    next: '다음', req: '필수',
+    e_required: '이 항목을 입력해 주세요.', e_past: '지난 날짜는 선택할 수 없습니다.', e_far: '1년 이후의 날짜는 선택할 수 없습니다.',
+    e_order: '체크아웃 날짜는 체크인 날짜 이후여야 합니다.', e_date: '올바른 날짜를 입력해 주세요.',
+    share: '이 링크를 일행과 공유해 주세요', copy: '복사', copied: '복사됨',
+    progress: '{b}명 중 {a}명 완료', until: '{d}까지 수정 가능', closedMsg: '이 숙박의 수정이 마감되었습니다.',
+    guest: '숙박자 {n}', repTag: '대표자', done: '정보·여권 제출 완료', notyet: '아직 입력하지 않음',
+    fill: '입력', edit: '수정', back: '← 뒤로',
+    pinTitle: '이 숙박자가 설정한 4자리 PIN을 입력해 주세요', pinNew: '4자리 PIN 설정', pinNewNote: '나중에 정보를 수정할 때 필요합니다. 다른 사람에게 알려주지 마세요.',
+    e_pin_format: '숫자 4자리를 입력해 주세요.', e_pin_wrong: 'PIN이 틀렸습니다. 다시 시도해 주세요.', e_pin_locked: '시도 횟수가 너무 많습니다. 1시간 후 다시 시도하거나 호스트에게 문의해 주세요.',
+    open: '열기', name: '이름 (여권과 동일)', nationality: '국적', birth: '생년월일', choose: '선택해 주세요', email: '이메일 주소', address: '현주소', phone: '전화번호',
+    prev: '이전 숙박지', nextDest: '다음 목적지',
+    passport: '여권 사진 (사진이 있는 면)', passportNote: '일본 거주자는 신분증으로 대신할 수 있습니다. 최대 3장.',
+    ageIs: '나이: {n}세', choosePhoto: '앨범에서 선택', idPhoto: '신분증 사진', docJP: '운전면허증 또는 마이넘버 카드 사진(앞면·뒷면, 최대 2장)을 업로드해 주세요.', docPass: '여권 사진(사진이 있는 면) 1장을 업로드해 주세요.', e_photo_id: '신분증 사진을 추가해 주세요.', selected: '{n}장 선택됨', uploaded: '여권 업로드 완료 ({n}장)', replace: '개인정보 보호를 위해 사진은 표시되지 않습니다. 바꾸려면 새로 선택해 주세요.',
+    e_photo: '여권 사진을 추가해 주세요.', e_email: '올바른 이메일 주소를 입력해 주세요.', e_birth: '올바른 생년월일을 입력해 주세요.', e_choose: '선택해 주세요.',
+    save: '저장', saving: '저장 중…', saved: '저장되었습니다. 감사합니다!',
+    e_notfound: '유효하지 않은 링크입니다. 호스트가 보낸 링크를 확인해 주세요.', e_closed: '이 숙박의 수정이 마감되었습니다.', e_server: '오류가 발생했습니다. 다시 시도해 주세요.',
+    e_guests: '숙박 인원을 선택해 주세요.', e_facility: '객실을 선택해 주세요.',
+  },
+  ja: {
+    title: '宿泊者名簿', step1: 'ステップ 1/2 · ご宿泊内容', step2: 'ステップ 2/2 · 宿泊者情報',
+    intro: '旅館業法により、宿泊者全員の登録とパスポート（本人確認書類）の写しが必要です。同行者の方もそれぞれご自身で入力できます。',
+    facility: 'お部屋', ci: 'チェックイン日', co: 'チェックアウト日', guests: '宿泊人数', rep: '代表者のお名前（パスポートと同じ表記）',
+    next: '次へ', req: '必須',
+    e_required: '入力してください。', e_past: '過去の日付は選べません。', e_far: '1年以上先の日付は選べません。',
+    e_order: 'チェックアウト日はチェックイン日より後にしてください。', e_date: '正しい日付を入力してください。',
+    share: 'このリンクを同行者に共有してください', copy: 'コピー', copied: 'コピーしました',
+    progress: '{b}人中 {a}人 入力済み', until: '{d} まで修正できます', closedMsg: 'このご宿泊の修正は締め切りました。',
+    guest: '宿泊者 {n}', repTag: '代表者', done: '情報・パスポート提出済み', notyet: '未入力',
+    fill: '入力する', edit: '修正', back: '← 戻る',
+    pinTitle: 'この宿泊者が設定した4桁のPINを入力してください', pinNew: '4桁のPINを設定', pinNewNote: 'あとで修正するときに必要です。他の人には教えないでください。',
+    e_pin_format: '4桁の数字を入力してください。', e_pin_wrong: 'PINが違います。もう一度お試しください。', e_pin_locked: '試行回数が多すぎます。1時間後に再度お試しいただくか、ホストにご連絡ください。',
+    open: '開く', name: 'お名前（パスポートと同じ表記）', nationality: '国籍', birth: '生年月日', choose: '選択してください', email: 'メールアドレス', address: '住所', phone: '電話番号',
+    prev: '前泊地', nextDest: '後泊地',
+    passport: 'パスポートの写真（顔写真のページ）', passportNote: '日本にお住まいの方は本人確認書類でも可。最大3枚。',
+    ageIs: '年齢：{n}歳', choosePhoto: '写真を選ぶ', idPhoto: '本人確認書類の写真', docJP: '運転免許証もしくはマイナンバーカードの写真（表・裏の最大2枚）をアップロードしてください。', docPass: 'パスポートの写真（顔写真のページ1枚）をアップロードしてください。', e_photo_id: '運転免許証もしくはマイナンバーカードの写真を追加してください。', selected: '{n}枚 選択中', uploaded: 'パスポート提出済み（{n}枚）', replace: 'プライバシー保護のため写真は表示しません。差し替える場合は新しく選んでください。',
+    e_photo: 'パスポートの写真を追加してください。', e_email: '正しいメールアドレスを入力してください。', e_birth: '正しい生年月日を入力してください。', e_choose: '選択してください。',
+    save: '保存する', saving: '保存中…', saved: '保存しました。ありがとうございます。',
+    e_notfound: 'リンクが無効です。ホストから届いたリンクをご確認ください。', e_closed: 'このご宿泊の修正は締め切りました。', e_server: 'エラーが発生しました。もう一度お試しください。',
+    e_guests: '宿泊人数を選んでください。', e_facility: 'お部屋を選んでください。',
+  },
+};
+Object.assign(T.en, { e_cancelled: 'This booking has been cancelled.', draftNote: 'Your entries are saved on this device until you tap Save.' });
+Object.assign(T.zh, { e_cancelled: '此预订已取消。', draftNote: '在点击保存之前，您输入的内容会暂存在此设备上。' });
+Object.assign(T.ko, { e_cancelled: '이 예약은 취소되었습니다.', draftNote: '저장을 누르기 전까지 입력한 내용은 이 기기에 임시 저장됩니다.' });
+Object.assign(T.ja, { e_cancelled: 'このご予約はキャンセルされています。', draftNote: '保存するまで、入力した内容はこの端末に一時的に残ります。' });
+Object.assign(T.en, { found: 'We found your registration for this stay.', lookupNote: 'Already registered? Enter your check-in date and the last 4 digits of the phone number to see your status.', last4: 'Last 4 digits of the phone number on the Airbnb account used to book', last4Note: "This is the phone number on the account that made the booking. If you don't know it, please ask the person who booked.", e_phone: "This doesn't match the booking. Check the number and try again.", e_phone_format: 'Enter 4 digits.', e_phone_locked: 'Too many tries. Try again in an hour, or contact the host.' });
+Object.assign(T.zh, { found: '已找到您本次住宿的登记。', lookupNote: '已经登记过的客人，输入入住日期和电话号码后4位即可查看登记进度。', last4: '在Airbnb预订者的电话号码后4位', last4Note: '即预订账户中登记的电话号码。如不清楚，请向预订者确认。', e_phone: '与预订的电话号码不一致，请确认后重试。', e_phone_format: '请输入4位数字。', e_phone_locked: '尝试次数过多。请一小时后再试，或联系房东。' });
+Object.assign(T.ko, { found: '이 숙박의 등록 정보를 찾았습니다.', lookupNote: '이미 등록하셨다면 체크인 날짜와 전화번호 끝 4자리를 입력하면 진행 상황이 표시됩니다.', last4: 'Airbnb에서 예약한 분의 전화번호 끝 4자리', last4Note: '예약한 계정에 등록된 전화번호입니다. 모르시면 예약하신 분께 확인해 주세요.', e_phone: '예약된 전화번호와 일치하지 않습니다. 번호를 확인해 주세요.', e_phone_format: '숫자 4자리를 입력해 주세요.', e_phone_locked: '시도 횟수가 너무 많습니다. 1시간 후 다시 시도하거나 호스트에게 문의해 주세요.' });
+Object.assign(T.ja, { found: 'ご登録済みのご予約が見つかりました。', lookupNote: 'すでにご登録済みの方は、チェックイン日と電話番号の下4桁を入力すると提出状況が表示されます。', last4: 'Airbnbで予約した方の電話番号の下4桁', last4Note: '予約したアカウントに登録されている電話番号です。わからない場合は、予約した方に確認してください。', e_phone: 'ご予約の電話番号と一致しません。番号をご確認ください。', e_phone_format: '4桁の数字を入力してください。', e_phone_locked: '試行回数が多すぎます。1時間後に再度お試しいただくか、ホストにご連絡ください。' });
+const LANGS = [['en', 'EN'], ['zh', '中文'], ['ko', '한국어'], ['ja', '日本語']];
+const COUNTRIES = 'AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'.split(' ');
+const TOP_COUNTRIES = ['JP', 'CN', 'TW', 'HK', 'KR', 'US', 'TH', 'SG', 'MY', 'PH', 'ID', 'VN', 'AU', 'GB', 'FR', 'DE', 'CA'];
+const LANG_TAG = { en: 'en', zh: 'zh-Hans', ko: 'ko', ja: 'ja' };
+function countryName(code, lng) {
+  try { return new Intl.DisplayNames([LANG_TAG[lng || lang]], { type: 'region' }).of(code) || code; } catch (e) { return code; }
+}
+function countrySelect(id, value) {
+  const e = S.errors[id];
+  const rest = COUNTRIES.filter(c => TOP_COUNTRIES.indexOf(c) === -1)
+    .map(c => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1], LANG_TAG[lang]));
+  const opt = c => '<option value="' + c[0] + '"' + (c[0] === value ? ' selected' : '') + '>' + esc(c[1]) + '</option>';
+  return '<label for="' + id + '">' + esc(t('nationality')) + ' <span class="req">*</span></label><select id="' + id + '"' + (e ? ' class="bad"' : '') + '>' +
+    '<option value="">' + esc(t('choose')) + '</option>' + TOP_COUNTRIES.map(c => opt([c, countryName(c)])).join('') +
+    '<option disabled>──────────</option>' + rest.map(opt).join('') + '</select>' + (e ? '<p class="err">' + esc(t(e)) + '</p>' : '');
+}
+
+let lang = (function () {
+  try { const s = localStorage.getItem('flamingo_lang'); if (s && T[s]) return s; } catch (e) {}
+  const n = (navigator.language || 'en').toLowerCase();
+  return n.indexOf('zh') === 0 ? 'zh' : n.indexOf('ko') === 0 ? 'ko' : n.indexOf('ja') === 0 ? 'ja' : 'en';
+})();
+const S = { view: 'loading', group: null, slot: null, pin: '', toast: '', errors: {}, form: {}, photos: [], busy: false, pinErr: '' };
+
+function t(k, vars) {
+  let s = (T[lang] && T[lang][k]) || T.en[k] || k;
+  if (vars) Object.keys(vars).forEach(v => { s = s.replace('{' + v + '}', vars[v]); });
+  return s;
+}
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function $(id) { return document.getElementById(id); }
+function call(fn) {
+  const args = Array.prototype.slice.call(arguments, 1);
+  return fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ fn: fn, args: args }),
+    credentials: 'omit',
+    redirect: 'follow',
+  }).then(r => {
+    if (!r.ok) throw new Error('E_SERVER');
+    return r.json();
+  }).then(j => {
+    if (j && j.ok) return j.data;
+    throw new Error((j && j.error) || 'E_SERVER');
+  }).catch(e => {
+    const m = String((e && e.message) || e).match(/E_[A-Z_]+/);
+    throw m ? m[0] : 'E_SERVER';
+  });
+}
+function errKey(code) { return code.toLowerCase(); }
+function shareUrl() { return BOOT.url + (BOOT.r ? '?r=' + BOOT.r : '?g=' + S.group.g); }
+function fac(id) { return BOOT.facilities.find(f => f.id === String(id)); }
+function facLabel(f) { return f.name; }
+
+function header(sub) {
+  return '<div class="top"><div><h1>HOTEL Flamingo</h1></div><div class="langs">' +
+    LANGS.map(l => '<button data-lang="' + l[0] + '" class="' + (l[0] === lang ? 'on' : '') + '">' + l[1] + '</button>').join('') +
+    '</div></div><p class="sub">' + esc(t('title')) + (sub ? ' · ' + esc(sub) : '') + '</p>';
+}
+function field(id, label, value, opts) {
+  opts = opts || {};
+  const e = S.errors[id];
+  return '<label for="' + id + '">' + esc(label) + (opts.req === false ? '' : ' <span class="req">*</span>') + '</label>' +
+    '<input id="' + id + '" value="' + esc(value || '') + '"' + (opts.type ? ' type="' + opts.type + '"' : '') +
+    (opts.min ? ' min="' + opts.min + '"' : '') + (opts.max ? ' max="' + opts.max + '"' : '') +
+    (opts.mode ? ' inputmode="' + opts.mode + '"' : '') + (opts.auto ? ' autocomplete="' + opts.auto + '"' : '') +
+    (e ? ' class="bad"' : '') + '>' + (e ? '<p class="err">' + esc(t(e)) + '</p>' : '');
+}
+
+ 
+
+function viewCreate() {
+  const f = S.form;
+  const facId = f.facility || '';
+  const cap = facId ? fac(facId).cap : 3;
+  let html = header(t('step1')) + '<div class="card"><p class="note" style="margin:0 0 4px">' + esc(t('intro')) + '</p>';
+  if (S.lockFac) html += '<label>' + esc(t('facility')) + '</label><div class="fixed">' + esc(facLabel(fac(facId))) + '</div>';
+  else html += '<label for="facility">' + esc(t('facility')) + ' <span class="req">*</span></label><select id="facility"' + (S.errors.facility ? ' class="bad"' : '') + '><option value=""></option>' +
+    BOOT.facilities.map(x => '<option value="' + x.id + '"' + (x.id === facId ? ' selected' : '') + '>' + esc(facLabel(x)) + '</option>').join('') + '</select>' +
+    (S.errors.facility ? '<p class="err">' + esc(t(S.errors.facility)) + '</p>' : '');
+  html += '<div class="row2"><div>' + field('ci', t('ci'), f.ci, { type: 'date', min: BOOT.today, max: BOOT.maxDate }) + '</div><div>' +
+    field('co', t('co'), f.co, { type: 'date', min: BOOT.today, max: BOOT.maxDate }) + '</div></div>' + '<label>' + esc(t('last4')) + ' <span class="req">*</span></label><div class="pins" style="justify-content:flex-start;margin-top:6px">' + [0, 1, 2, 3].map(i => '<input class="ph' + (S.errors.last4 ? ' bad' : '') + '" inputmode="numeric" autocomplete="off" maxlength="1" data-i="' + i + '" value="' + esc((f.last4 || '').charAt(i)) + '">').join('') + '</div>' + (S.errors.last4 ? '<p class="err">' + esc(t(S.errors.last4)) + '</p>' : '') + '<p class="note">' + esc(t('last4Note')) + '</p><p class="note">' + esc(t('lookupNote')) + '</p>';
+  html += '<label for="guests">' + esc(t('guests')) + ' <span class="req">*</span></label><select id="guests"' + (S.errors.guests ? ' class="bad"' : '') + '><option value=""></option>';
+  for (let i = 1; i <= cap; i++) html += '<option' + (String(i) === String(f.guests) ? ' selected' : '') + '>' + i + '</option>';
+  html += '</select>' + (S.errors.guests ? '<p class="err">' + esc(t(S.errors.guests)) + '</p>' : '');
+  html += field('repName', t('rep'), f.repName, { auto: 'name' });
+  html += '<button class="btn" id="go"' + (S.busy ? ' disabled' : '') + '>' + esc(S.busy ? t('saving') : t('next')) + '</button></div>';
+  return html;
+}
+
+function viewGroup() {
+  const g = S.group;
+  const done = g.slots.filter(s => s.filled).length;
+  let html = header() + (S.toast ? '<div class="toast">' + esc(S.toast) + '</div>' : '');
+  html += '<div class="card"><h1 style="font-size:17px">' + esc(g.facility) + '</h1><p class="sub">' + esc(g.ci) + ' → ' + esc(g.co) + ' · ' + g.guests + '</p>';
+  if (g.closed) html += '<div class="closed">' + esc(t('closedMsg')) + '</div>';
+  else html += '<label>' + esc(t('share')) + '</label><div class="link"><input id="share" readonly value="' + esc(shareUrl()) + '"><button id="copy">' + esc(t('copy')) + '</button></div>';
+  html += '<div style="display:flex;justify-content:space-between;font-size:13px;margin-top:14px"><span>' + esc(t('progress', { a: done, b: g.guests })) + ' (' + Math.round(done / g.guests * 100) + '%)</span>' +
+    (g.closed ? '' : '<span class="sub" style="margin:0">' + esc(t('until', { d: g.co })) + '</span>') + '</div>';
+  html += '<div class="bar"><div style="width:' + Math.round(done / g.guests * 100) + '%"></div></div>';
+  g.slots.forEach(s => {
+    html += '<button class="slot' + (s.filled ? '' : ' empty') + '" data-slot="' + s.n + '" data-filled="' + (s.filled ? 1 : 0) + '"' + (g.closed ? ' disabled' : '') + '><div><b>' +
+      esc(t('guest', { n: s.n })) + '' + '</b>' + (s.rep ? '<span class="tag">' + esc(t('repTag')) + '</span>' : '') +
+      '<div class="st ' + (s.filled ? 'ok' : 'wait') + '">' + esc(s.filled ? t('done') : t('notyet')) + '</div></div>' +
+      (g.closed ? '' : '<span class="act">' + esc(s.filled ? t('edit') : t('fill')) + '</span>') + '</button>';
+  });
+  return html + '</div>';
+}
+
+function viewPin() {
+  let html = header() + '<div class="card"><button class="back" id="back">' + esc(t('back')) + '</button><h1 style="font-size:17px">' + esc(t('guest', { n: S.slotN })) + '</h1>';
+  html += '<p class="sub">' + esc(t('pinTitle')) + '</p><div class="pins">' + [0, 1, 2, 3].map(i => '<input class="pin" inputmode="numeric" maxlength="1" data-i="' + i + '" value="' + esc((S.pinDraft || '').charAt(i)) + '">').join('') + '</div>';
+  if (S.pinErr) html += '<p class="err center">' + esc(t(S.pinErr)) + '</p>';
+  return html + '<button class="btn" id="pinGo"' + (S.busy ? ' disabled' : '') + '>' + esc(t('open')) + '</button></div>';
+}
+
+function viewSlot() {
+  const s = S.slot, f = S.form;
+  let html = header(t('step2')) + '<div class="card"><button class="back" id="back">' + esc(t('back')) + '</button><h1 style="font-size:17px">' + esc(t('guest', { n: s.n })) +
+    (s.rep ? '<span class="tag">' + esc(t('repTag')) + '</span>' : '') + '</h1>';
+  html += field('name', t('name'), f.name, { auto: 'name' });
+  html += countrySelect('nationality', f.nationality);
+  html += field('birth', t('birth'), f.birth, { type: 'date', min: '1900-01-01', max: BOOT.today }) + '<p class="note" id="ageNote">' + esc(ageText(f.birth)) + '</p>';
+  html += field('email', t('email'), f.email, { type: 'email', auto: 'email', mode: 'email' });
+  html += field('address', t('address'), f.address, { auto: 'street-address' });
+  if (s.rep) {
+    html += field('phone', t('phone'), f.phone, { type: 'tel', auto: 'tel' });
+    html += '<div class="row2"><div>' + field('prev', t('prev'), f.prev) + '</div><div>' + field('nextDest', t('nextDest'), f.nextDest) + '</div></div>';
+  }
+  const jp = f.nationality === 'JP';
+  html += '<label><span id="docLabel">' + esc(t(jp ? 'idPhoto' : 'passport')) + '</span> <span class="req">*</span></label>';
+  if (S.photos.length < maxPhotos(f.nationality)) html += '<label class="drop" for="pick"><input type="file" id="pick" accept="image/*"' + (maxPhotos(f.nationality) > 1 ? ' multiple' : '') + '>🖼 ' + esc(t('choosePhoto')) + '</label>';
+  html += '<p class="note" id="docNote">' + esc(t(jp ? 'docJP' : 'docPass')) + '</p>';
+  if (S.photos.length) html += '<div class="thumbs">' + S.photos.map((p, i) => '<div class="th"><img src="' + p.url + '" alt=""><button data-rm="' + i + '" aria-label="remove">×</button></div>').join('') + '</div>';
+  else if (s.photos) html += '<div class="has">' + esc(t('uploaded', { n: s.photos })) + '</div><p class="note">' + esc(t('replace')) + '</p>';
+  if (S.errors.photo) html += '<p class="err">' + esc(t(S.errors.photo)) + '</p>';
+  if (!s.filled) {
+    html += '<label>' + esc(t('pinNew')) + ' <span class="req">*</span></label><div class="pins" style="justify-content:flex-start">' +
+      [0, 1, 2, 3].map(i => '<input class="pin" inputmode="numeric" maxlength="1" data-i="' + i + '" value="' + esc((S.pinDraft || '').charAt(i)) + '">').join('') + '</div><p class="note">' + esc(t('pinNewNote')) + '</p>';
+    if (S.errors.newPin) html += '<p class="err">' + esc(t(S.errors.newPin)) + '</p>';
+  }
+  if (S.errors.form) html += '<p class="err">' + esc(t(S.errors.form)) + '</p>';
+  if (!s.filled) html += '<p class="note">' + esc(t('draftNote')) + '</p>';
+  return html + '<button class="btn" id="save"' + (S.busy ? ' disabled' : '') + '>' + esc(S.busy ? t('saving') : t('save')) + '</button></div>';
+}
+
+function maxPhotos(nat) { return nat === 'JP' ? 2 : 1; }
+
+function ageText(b) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(b || '') || b > BOOT.today) return '';
+  let a = Number(BOOT.today.slice(0, 4)) - Number(b.slice(0, 4));
+  if (BOOT.today.slice(5) < b.slice(5)) a -= 1;
+  return a >= 0 ? t('ageIs', { n: a }) : '';
+}
+
+function viewMessage(k) { return header() + '<div class="card"><p>' + esc(t(k)) + '</p></div>'; }
+
+ 
+
+function render() {
+  const app = $('app');
+  if (S.view === 'create') app.innerHTML = viewCreate();
+  else if (S.view === 'group') app.innerHTML = viewGroup();
+  else if (S.view === 'pin') app.innerHTML = viewPin();
+  else if (S.view === 'slot') app.innerHTML = viewSlot();
+  else if (S.view === 'msg') app.innerHTML = viewMessage(S.msg);
+  else app.innerHTML = '<div class="spin">…</div>';
+  bind();
+}
+
+function readPins() { return Array.prototype.map.call(document.querySelectorAll('.pin'), x => x.value).join(''); }
+
+function bind() {
+  document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => {
+    keepForm(); lang = b.getAttribute('data-lang');
+    try { localStorage.setItem('flamingo_lang', lang); } catch (e) {}
+    render();
+  });
+  document.querySelectorAll('.pin').forEach((inp, i, all) => {
+    inp.oninput = () => { inp.value = inp.value.replace(/\D/g, '').slice(0, 1); if (inp.value && all[i + 1]) all[i + 1].focus(); };
+    inp.onkeydown = e => { if (e.key === 'Backspace' && !inp.value && all[i - 1]) all[i - 1].focus(); };
+  });
+  if ($('facility')) $('facility').onchange = () => { keepForm(); render(); };
+  if ($('go')) $('go').onclick = submitCreate;
+  if ($('ci') && S.view === 'create') $('ci').onchange = () => { keepForm(); lookupStay(); };
+  document.querySelectorAll('.ph').forEach((inp, i, all) => {
+    inp.oninput = () => {
+      const d = inp.value.replace(/\D/g, '');
+      if (d.length > 1) { d.slice(0, 4 - i).split('').forEach((c, j) => { all[i + j].value = c; }); const last = all[Math.min(i + d.length, 4) - 1]; if (last) last.focus(); }
+      else { inp.value = d; if (d && all[i + 1]) all[i + 1].focus(); }
+      const v = Array.prototype.map.call(all, x => x.value).join('');
+      if (/^\d{4}$/.test(v)) { keepForm(); lookupStay(); }
+    };
+    inp.onkeydown = e => { if (e.key === 'Backspace' && !inp.value && all[i - 1]) all[i - 1].focus(); };
+  });
+  if ($('copy')) $('copy').onclick = copyLink;
+  document.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => openSlotFlow(Number(b.getAttribute('data-slot')), b.getAttribute('data-filled') === '1'));
+  if ($('back')) $('back').onclick = () => { S.pinDraft = ''; S.view = 'group'; S.errors = {}; S.photos = []; S.pinErr = ''; S.toast = ''; render(); };
+  if ($('pinGo')) $('pinGo').onclick = submitPin;
+  ['cam', 'pick'].forEach(id => { if ($(id)) $(id).onchange = e => {
+    keepForm();
+    Array.prototype.slice.call(e.target.files || []).forEach(file => {
+      if (S.photos.length < maxPhotos(S.form.nationality)) S.photos.push({ file: file, url: URL.createObjectURL(file) });
+    });
+    delete S.errors.photo; render();
+  }; });
+  document.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => {
+    keepForm();
+    const p = S.photos.splice(Number(b.getAttribute('data-rm')), 1)[0];
+    if (p) URL.revokeObjectURL(p.url);
+    render();
+  });
+  if ($('birth')) $('birth').oninput = $('birth').onchange = () => { $('ageNote').textContent = ageText($('birth').value); };
+  if ($('nationality') && $('docNote')) $('nationality').onchange = () => {
+    keepForm();
+    const max = maxPhotos(S.form.nationality);
+    S.photos.splice(max).forEach(p => URL.revokeObjectURL(p.url));
+    render();
+  };
+  if ($('save')) $('save').onclick = submitSlot;
+  if (S.view === 'slot') document.querySelectorAll('#app input:not(.pin), #app select').forEach(el => { el.addEventListener('change', saveDraft); el.addEventListener('input', saveDraft); });
+}
+
+function keepForm() {
+  if (document.querySelector('.pin')) S.pinDraft = readPins();
+  if (document.querySelector('.ph')) S.form.last4 = Array.prototype.map.call(document.querySelectorAll('.ph'), x => x.value).join('');
+  ['facility', 'ci', 'co', 'last4', 'guests', 'repName', 'name', 'nationality', 'birth', 'email', 'address', 'phone', 'prev', 'nextDest'].forEach(k => {
+    if ($(k)) S.form[k] = $(k).value.trim();
+  });
+}
+
+function submitCreate() {
+  keepForm();
+  const f = S.form, e = {};
+  if (!f.facility) e.facility = 'e_facility';
+  if (!f.ci) e.ci = 'e_required'; else if (f.ci < BOOT.today) e.ci = 'e_past'; else if (f.ci > BOOT.maxDate) e.ci = 'e_far';
+  if (!f.co) e.co = 'e_required'; else if (f.co < BOOT.today) e.co = 'e_past'; else if (f.co > BOOT.maxDate) e.co = 'e_far';
+  else if (f.ci && f.co <= f.ci) e.co = 'e_order';
+  if (!f.guests) e.guests = 'e_guests';
+  if (!f.repName) e.repName = 'e_required';
+  if (!/^\d{4}$/.test(f.last4 || '')) e.last4 = 'e_phone_format';
+  S.errors = e;
+  if (Object.keys(e).length) return render();
+  S.busy = true; render();
+  call('createGroup', { facility: f.facility, ci: f.ci, co: f.co, guests: f.guests, repName: f.repName, last4: f.last4, lang: lang })
+    .then(g => {
+      if (g.existing) return showFound(g);
+      S.busy = false; S.group = g;
+      try { google.script.history.replace(null, { g: g.g }); } catch (x) {}
+      const repName = f.repName;
+      S.form = { name: repName };
+      openSlotFlow(1, false);
+    })
+    .catch(code => {
+      S.busy = false;
+      const map = { E_PAST: ['ci', 'e_past'], E_FAR: ['ci', 'e_far'], E_ORDER: ['co', 'e_order'], E_DATE: ['ci', 'e_date'], E_GUESTS: ['guests', 'e_guests'], E_FACILITY: ['facility', 'e_facility'], E_REQUIRED: ['repName', 'e_required'], E_PHONE: ['last4', 'e_phone'], E_PHONE_LOCKED: ['last4', 'e_phone_locked'], E_PHONE_FORMAT: ['last4', 'e_phone_format'] };
+      const m = map[code] || ['repName', 'e_server'];
+      S.errors = {}; S.errors[m[0]] = m[1]; render();
+    });
+}
+
+function showFound(g) {
+  S.busy = false; S.group = g; S.view = 'group'; S.toast = t('found'); S.form = {};
+  try { google.script.history.replace(null, { g: g.g }); } catch (x) {}
+  render();
+}
+
+function lookupStay() {
+  const f = S.form;
+  if (!f.facility || !/^\d{4}-\d{2}-\d{2}$/.test(f.ci || '') || !/^\d{4}$/.test(f.last4 || '')) return;
+  const key = f.facility + '_' + f.ci + '_' + f.last4;
+  S.lookupKey = key;
+  call('lookupStay', f.facility, f.ci, f.last4).then(g => {
+    if (S.view !== 'create' || S.lookupKey !== key) return;
+    if (g) return showFound(g);
+    if (S.errors.last4) { keepForm(); delete S.errors.last4; render(); }
+  }).catch(code => {
+    if (S.view !== 'create' || S.lookupKey !== key) return;
+    const k = { E_PHONE: 'e_phone', E_PHONE_LOCKED: 'e_phone_locked', E_PHONE_FORMAT: 'e_phone_format' }[code];
+    if (k) { keepForm(); S.errors.last4 = k; render(); }
+  });
+}
+
+function draftKey(n) { return 'flamingo_draft_' + (S.group ? S.group.g : '') + '_' + n; }
+function loadDraft(n) { try { return JSON.parse(localStorage.getItem(draftKey(n)) || '{}') || {}; } catch (e) { return {}; } }
+function clearDraft(n) { try { localStorage.removeItem(draftKey(n)); } catch (e) {} }
+function saveDraft() {
+  if (S.view !== 'slot' || !S.slot || S.slot.filled) return;
+  keepForm();
+  const f = S.form, d = {};
+  ['name', 'nationality', 'birth', 'email', 'address', 'phone', 'prev', 'nextDest'].forEach(k => { if (f[k]) d[k] = f[k]; });
+  try { localStorage.setItem(draftKey(S.slot.n), JSON.stringify(d)); } catch (e) {}
+}
+
+function copyLink() {
+  const inp = $('share'), url = shareUrl();
+  const done = () => { $('copy').textContent = t('copied'); };
+  try { navigator.clipboard.writeText(url).then(done, () => { inp.select(); document.execCommand('copy'); done(); }); }
+  catch (e) { inp.select(); document.execCommand('copy'); done(); }
+}
+
+function openSlotFlow(n, filled) {
+  S.photos.forEach(p => URL.revokeObjectURL(p.url)); S.slotN = n; S.errors = {}; S.photos = []; S.pinErr = ''; S.toast = ''; S.pin = ''; S.pinDraft = '';
+  if (filled) { S.view = 'pin'; render(); return; }
+  const keepName = S.form && S.form.name && n === 1 ? S.form.name : '';
+  S.view = 'loading'; render();
+  call('openSlot', S.group.g, n, '').then(slot => {
+    S.slot = slot; S.form = Object.assign({ name: keepName }, loadDraft(n)); S.view = 'slot'; render();
+  }).catch(code => { S.view = 'msg'; S.msg = errKey(code === 'E_NOTFOUND' ? 'E_NOTFOUND' : 'E_SERVER'); render(); });
+}
+
+function submitPin() {
+  const pin = readPins(); S.pinDraft = pin;
+  if (!/^\d{4}$/.test(pin)) { S.pinErr = 'e_pin_format'; return render(); }
+  S.busy = true; render();
+  call('openSlot', S.group.g, S.slotN, pin).then(slot => {
+    S.busy = false; S.pin = pin; S.pinDraft = ''; S.slot = slot;
+    const cc = String(slot.nationality || '').match(/\(([A-Z]{2})\)$/);
+    S.form = { name: slot.name, nationality: cc ? cc[1] : '', birth: slot.birth, email: slot.email, address: slot.address, phone: slot.phone, prev: slot.prev, nextDest: slot.next };
+    S.view = 'slot'; render();
+  }).catch(code => { S.busy = false; S.pinDraft = ''; S.pinErr = errKey(code === 'E_PIN_LOCKED' ? code : 'E_PIN_WRONG'); render(); });
+}
+
+function resize(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const max = 1800, sc = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * sc); c.height = Math.round(img.naturalHeight * sc);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      res({ dataUrl: c.toDataURL('image/jpeg', 0.85) });
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej('E_PHOTO'); };
+    img.src = url;
+  });
+}
+
+function submitSlot() {
+  keepForm();
+  const s = S.slot, f = S.form, e = {};
+  ['name', 'nationality', 'birth', 'email', 'address'].concat(s.rep ? ['phone', 'prev', 'nextDest'] : []).forEach(k => { if (!f[k]) e[k] = 'e_required'; });
+  if (f.nationality === '') e.nationality = 'e_choose';
+  if (f.birth && (!/^\d{4}-\d{2}-\d{2}$/.test(f.birth) || f.birth > BOOT.today || f.birth < '1900-01-01')) e.birth = 'e_birth';
+  if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) e.email = 'e_email';
+  if (!S.photos.length && !s.photos) e.photo = f.nationality === 'JP' ? 'e_photo_id' : 'e_photo';
+  let newPin = '';
+  if (!s.filled) { newPin = readPins(); if (!/^\d{4}$/.test(newPin)) e.newPin = 'e_pin_format'; }
+  S.errors = e;
+  if (Object.keys(e).length) { render(); const first = document.querySelector('.bad, .err'); if (first) first.scrollIntoView({ block: 'center' }); return; }
+  S.busy = true; render();
+  Promise.all(S.photos.map(p => resize(p.file))).then(photos => call('saveSlot', S.group.g, s.n, S.pin, {
+    name: f.name, nationality: f.nationality ? countryName(f.nationality, 'ja') + ' (' + f.nationality + ')' : '', birth: f.birth, email: f.email, address: f.address,
+    phone: f.phone || '', prev: f.prev || '', next: f.nextDest || '', newPin: newPin,
+  }, photos)).then(g => {
+    clearDraft(s.n);
+    S.busy = false; S.group = g; S.view = 'group'; S.photos = []; S.form = {}; S.pinDraft = ''; S.toast = t('saved'); render(); window.scrollTo(0, 0);
+  }).catch(code => {
+    S.busy = false;
+    const map = { E_PHOTO: ['photo', 'e_photo'], E_BIRTH: ['birth', 'e_birth'], E_EMAIL: ['email', 'e_email'], E_NATIONALITY: ['nationality', 'e_choose'], E_REQUIRED: ['form', 'e_required'], E_PIN_FORMAT: ['newPin', 'e_pin_format'], E_CLOSED: ['form', 'e_closed'], E_PIN_WRONG: ['form', 'e_pin_wrong'], E_PIN_LOCKED: ['form', 'e_pin_locked'] };
+    const m = map[code] || ['form', 'e_server'];
+    S.errors = {}; S.errors[m[0]] = m[1]; render();
+  });
+}
+
+ 
+
+(function start() {
+  if (BOOT.r) {
+    call('getStay', BOOT.r, lang).then(g => { S.group = g; S.view = 'group'; render(); })
+      .catch(code => { S.view = 'msg'; S.msg = code === 'E_CANCELLED' ? 'e_cancelled' : code === 'E_NOTFOUND' ? 'e_notfound' : 'e_server'; render(); });
+    return;
+  }
+  if (BOOT.g) {
+    call('getGroup', BOOT.g).then(g => { S.group = g; S.view = 'group'; render(); })
+      .catch(() => { S.view = 'msg'; S.msg = 'e_notfound'; render(); });
+    return;
+  }
+  S.view = 'msg'; S.msg = 'e_notfound'; render();
+})();
+</script>
+</body>
+</html>
