@@ -13,10 +13,12 @@
   .card { background: #fff; border: 1px solid #e3e1d9; border-radius: 16px; padding: 18px 16px; margin-bottom: 14px; }
   h1 { font-size: 19px; font-weight: 600; margin: 0; }
   .sub { color: #6b6a64; font-size: 13px; margin: 2px 0 12px; }
-  .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-  .langs { display: flex; gap: 4px; }
-  .langs button { border: 1px solid transparent; background: none; padding: 3px 8px; border-radius: 8px; font-size: 12px; color: #6b6a64; cursor: pointer; }
-  .langs button.on { background: #e6f1fb; color: #0c447c; border-color: #b5d4f4; }
+  .top { margin-bottom: 12px; }
+  .top h1 { margin: 0 0 10px; }
+  .langlabel { font-size: 12px; color: #6b6a64; margin-bottom: 6px; }
+  .langs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .langs button { border: 1.5px solid #c9c6bb; background: #fff; padding: 10px 0; min-height: 44px; border-radius: 10px; font-size: 14px; color: #1f1e1b; cursor: pointer; font-family: inherit; }
+  .langs button.on { background: #1f3d7a; border-color: #1f3d7a; color: #fff; }
   label { display: block; font-size: 13px; color: #55544e; margin: 12px 0 4px; }
   label .req { color: #a32d2d; }
   input, select { width: 100%; height: 42px; border: 1px solid #cfccc2; border-radius: 10px; padding: 0 12px; font-size: 16px; background: #fff; color: inherit; font-family: inherit; }
@@ -178,7 +180,7 @@ Object.assign(T.en, { found: 'We found your registration for this stay.', lookup
 Object.assign(T.zh, { found: '已找到您本次住宿的登记。', lookupNote: '已经登记过的客人，输入入住日期和电话号码后4位即可查看登记进度。', last4: '在Airbnb预订者的电话号码后4位', last4Note: '即预订账户中登记的电话号码。如不清楚，请向预订者确认。', e_phone: '与预订的电话号码不一致，请确认后重试。', e_phone_format: '请输入4位数字。', e_phone_locked: '尝试次数过多。请一小时后再试，或联系房东。' });
 Object.assign(T.ko, { found: '이 숙박의 등록 정보를 찾았습니다.', lookupNote: '이미 등록하셨다면 체크인 날짜와 전화번호 끝 4자리를 입력하면 진행 상황이 표시됩니다.', last4: 'Airbnb에서 예약한 분의 전화번호 끝 4자리', last4Note: '예약한 계정에 등록된 전화번호입니다. 모르시면 예약하신 분께 확인해 주세요.', e_phone: '예약된 전화번호와 일치하지 않습니다. 번호를 확인해 주세요.', e_phone_format: '숫자 4자리를 입력해 주세요.', e_phone_locked: '시도 횟수가 너무 많습니다. 1시간 후 다시 시도하거나 호스트에게 문의해 주세요.' });
 Object.assign(T.ja, { found: 'ご登録済みのご予約が見つかりました。', lookupNote: 'すでにご登録済みの方は、チェックイン日と電話番号の下4桁を入力すると提出状況が表示されます。', last4: 'Airbnbで予約した方の電話番号の下4桁', last4Note: '予約したアカウントに登録されている電話番号です。わからない場合は、予約した方に確認してください。', e_phone: 'ご予約の電話番号と一致しません。番号をご確認ください。', e_phone_format: '4桁の数字を入力してください。', e_phone_locked: '試行回数が多すぎます。1時間後に再度お試しいただくか、ホストにご連絡ください。' });
-const LANGS = [['en', 'EN'], ['zh', '中文'], ['ko', '한국어'], ['ja', '日本語']];
+const LANGS = [['en', 'English'], ['zh', '中文'], ['ko', '한국어'], ['ja', '日本語']];
 const COUNTRIES = 'AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'.split(' ');
 const TOP_COUNTRIES = ['JP', 'CN', 'TW', 'HK', 'KR', 'US', 'TH', 'SG', 'MY', 'PH', 'ID', 'VN', 'AU', 'GB', 'FR', 'DE', 'CA'];
 const LANG_TAG = { en: 'en', zh: 'zh-Hans', ko: 'ko', ja: 'ja' };
@@ -234,8 +236,8 @@ function fac(id) { return BOOT.facilities.find(f => f.id === String(id)); }
 function facLabel(f) { return f.name; }
 
 function header(sub) {
-  return '<div class="top"><div><h1>HOTEL Flamingo</h1></div><div class="langs">' +
-    LANGS.map(l => '<button data-lang="' + l[0] + '" class="' + (l[0] === lang ? 'on' : '') + '">' + l[1] + '</button>').join('') +
+  return '<div class="top"><h1>HOTEL Flamingo</h1><div class="langlabel">&#127760; Language / 言語</div><div class="langs">' +
+    LANGS.map(l => '<button type="button" data-lang="' + l[0] + '" class="' + (l[0] === lang ? 'on' : '') + '" aria-pressed="' + (l[0] === lang) + '">' + l[1] + '</button>').join('') +
     '</div></div><p class="sub">' + esc(t('title')) + (sub ? ' · ' + esc(sub) : '') + '</p>';
 }
 function field(id, label, value, opts) {
